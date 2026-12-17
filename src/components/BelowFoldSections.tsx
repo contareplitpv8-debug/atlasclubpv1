@@ -16,7 +16,7 @@ import {
   Star,
   Users,
 } from 'lucide-react';
-import { AtlasLogo } from './AtlasLogo';
+import { AtlasBrandLockup } from './AtlasLogo';
 
 const comparisonRows = [
   {
@@ -754,17 +754,7 @@ export default function BelowFoldSections({
       {/* Footer */}
       <footer className="cv-auto py-10 sm:py-12 border-t border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center gap-5">
-          <div className="flex items-center gap-2.5">
-            <AtlasLogo size="sm" />
-            <div className="flex flex-col items-start">
-              <span className="font-brand text-sm font-bold text-white tracking-[0.18em] leading-none">
-                ATLAS <span className="text-yellow-400 font-semibold">CLUB</span>
-              </span>
-              <span className="font-sub text-[7.5px] font-medium tracking-[0.42em] text-slate-400 uppercase leading-none mt-1">
-                INTELLIGENCE
-              </span>
-            </div>
-          </div>
+          <AtlasBrandLockup size="sm" />
           <p className="text-slate-500 text-xs max-w-2xl leading-relaxed">
             Aviso Legal: Investir envolve riscos. O Atlas Club fornece dados e ferramentas de
             inteligência para auxiliar na tomada de decisão. Não somos consultores financeiros
