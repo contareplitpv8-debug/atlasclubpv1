@@ -1,0 +1,6 @@
+{
+  "name": "Alpha Hub Intelligence",
+  "description": "Inteligência de Grau Institucional — Acesse o consenso de mais de 100 instituições financeiras globais.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
