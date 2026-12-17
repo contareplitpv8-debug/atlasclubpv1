@@ -158,9 +158,14 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
           <a href="#" className="flex items-center gap-2.5 sm:gap-3">
             <AtlasLogo />
-            <span className="font-brand text-base sm:text-lg font-bold tracking-[0.18em] text-white">
-              ATLAS <span className="text-yellow-400 font-semibold">CLUB</span>
-            </span>
+            <div className="flex flex-col items-start">
+              <span className="font-brand text-base sm:text-lg font-bold tracking-[0.18em] leading-none text-white">
+                ATLAS <span className="text-yellow-400 font-semibold">CLUB</span>
+              </span>
+              <span className="font-sub text-[8px] sm:text-[9px] font-medium tracking-[0.44em] text-slate-400 uppercase leading-none mt-1">
+                INTELLIGENCE
+              </span>
+            </div>
           </a>
 
           <div className="hidden md:flex items-center gap-7 lg:gap-8 text-sm font-medium text-slate-400">
