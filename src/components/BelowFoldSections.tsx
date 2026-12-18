@@ -160,12 +160,20 @@ const faqItems = [
     a: 'Você libera seu acesso completo imediatamente via Hotmart sem pagar nada hoje. São 7 dias inteiros para explorar o dashboard, testar o Rastreador de Oportunidades, conversar com o Concierge e participar da Comunidade Privada no WhatsApp. Se decidir não continuar, basta cancelar antes do 8º dia e nada será cobrado.',
   },
   {
-    q: 'Qual é o valor após o período de teste?',
-    a: 'Somente após os 7 dias gratuitos é feita a cobrança anual de R$ 497/ano (com desconto sobre o valor padrão de R$ 997), podendo ser parcelada em até 12x no cartão ou paga à vista no Pix.',
+    q: 'Qual a diferença entre o Atlas Club e os relatórios gratuitos das corretoras?',
+    a: 'Os relatórios individuais ficam espalhados nos sites de dezenas de instituições — e o Atlas Club monitora exatamente essas fontes. A diferença é o que acontece em tempo real: nosso painel lê mais de 130 fontes institucionais simultaneamente, cruza com notícias globais e livro de ofertas, calcula o grau de consenso e organiza tudo por ativo. O que levaria horas de leitura manual aparece em segundos pronto para execução.',
   },
   {
-    q: 'Preciso ficar horas olhando gráficos ou ter muita experiência?',
-    a: 'Não. O Atlas Club foi desenvolvido justamente para quem trabalha ou administra uma empresa e não tem tempo para ler dezenas de relatórios por dia. O painel cruza notícias globais, livro de ofertas e 130+ fontes em tempo real e entrega a leitura objetiva com ativo, ponto de entrada, alvo e stop.',
+    q: 'O Atlas Club é diferente de uma casa de análise tradicional?',
+    a: 'Sim — e essa diferença é estrutural. Casas de análise tradicionais entregam a opinião isolada de um único analista, deixando você refém de um único viés. O Atlas Club monitora onde mais de 130 bancos, gestoras e corretoras convergem e divergem ao vivo, cruzando com livro de ofertas e notícias globais para você enxergar o panorama completo e executar com muito mais contexto e segurança.',
+  },
+  {
+    q: 'O Atlas Club funciona para quem está começando ou não tem tempo de olhar gráficos?',
+    a: 'Sim. O Atlas Club foi desenvolvido tanto para quem já opera quanto para quem trabalha ou toca uma empresa e não pode passar horas analisando relatórios. Você recebe a leitura objetiva (ativo, entrada, alvo e stop) e ainda conta com o Concierge humano para validar suas ordens e ajustar a trava de risco desde os primeiros dias.',
+  },
+  {
+    q: 'Qual é o valor após o período de teste?',
+    a: 'Somente após os 7 dias gratuitos é feita a cobrança anual de R$ 497/ano (com desconto sobre o valor padrão de R$ 997), podendo ser parcelada em até 12x no cartão ou paga à vista no Pix.',
   },
   {
     q: 'Quais mercados e corretoras posso utilizar?',
@@ -173,7 +181,7 @@ const faqItems = [
   },
   {
     q: 'Como funciona o Concierge e a Comunidade Privada no WhatsApp?',
-    a: 'Todo membro recebe acompanhamento para validar ordens e ajustar a trava de risco de acordo com o tamanho da sua banca, além de acesso à comunidade fechada no WhatsApp — um ambiente moderado por analistas para alertas rápidos e networking sem ruído.',
+    a: 'Todo membro recebe acompanhamento estratégico para validar ordens e ajustar a trava de risco de acordo com o tamanho da sua banca, além de acesso à comunidade fechada no WhatsApp — um ambiente moderado por analistas para alertas rápidos e networking sem ruído.',
   },
   {
     q: 'Posso cancelar fácil se não gostar?',
