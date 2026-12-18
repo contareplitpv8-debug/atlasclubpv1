@@ -126,7 +126,7 @@ function BrokerCard({ broker }: { broker: BrokerItem }) {
       href={broker.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="w-full text-left flex items-center justify-between gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#161410]/85 hover:bg-[#1D1A13] border border-white/[0.07] hover:border-yellow-400/40 transition-colors group"
+      className="w-full text-left flex items-center justify-between gap-4 p-3.5 sm:p-4 rounded-2xl bg-[#161410] hover:bg-[#1D1A13] border border-white/[0.07] hover:border-yellow-400/40 transition-colors group"
     >
       <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
         <div
@@ -250,7 +250,7 @@ export default function BelowFoldSections({
   return (
     <>
       {/* Gap Section: Varejo vs Institucional */}
-      <section className="cv-auto py-14 sm:py-20 lg:py-24 bg-[#0D0D10] border-y border-slate-900">
+      <section className="cv-auto relative z-10 py-14 sm:py-20 lg:py-24 bg-[#0D0D10]/75 border-y border-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
             <div className="text-center lg:text-left">
@@ -270,13 +270,13 @@ export default function BelowFoldSections({
               </p>
 
               <div className="space-y-3 sm:space-y-4 max-w-lg mx-auto lg:mx-0 text-left">
-                <div className="flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl bg-white/[0.03] border border-slate-800">
+                <div className="flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl bg-[#131317] border border-slate-800">
                   <XCircle className="text-red-500 w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
                   <p className="text-slate-300 text-xs sm:text-sm md:text-base">
                     Ler 100+ relatórios, notícias e livro de ofertas manualmente (Impossível)
                   </p>
                 </div>
-                <div className="flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl bg-yellow-400/10 border border-yellow-400/25">
+                <div className="flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl bg-[#1B180D] border border-yellow-400/25">
                   <CheckCircle2 className="text-yellow-400 w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
                   <p className="text-white font-medium text-xs sm:text-sm md:text-base">
                     Atlas Club: notícias, livro de ofertas e 130+ fontes cruzados em tempo real
@@ -308,7 +308,7 @@ export default function BelowFoldSections({
       </section>
 
       {/* The Mechanism - Detailed Logic */}
-      <section id="mechanism" className="cv-auto py-14 sm:py-20 lg:py-24 bg-[#0F0F11]">
+      <section id="mechanism" className="cv-auto relative z-10 py-14 sm:py-20 lg:py-24 bg-[#0F0F11]/75">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10 sm:mb-14 lg:mb-16">
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-5">
@@ -368,7 +368,7 @@ export default function BelowFoldSections({
       </section>
 
       {/* Professional Toolkit */}
-      <section id="toolkit" className="cv-auto py-14 sm:py-20 lg:py-24 bg-[#0A0A0B]">
+      <section id="toolkit" className="cv-auto relative z-10 py-14 sm:py-20 lg:py-24 bg-[#0A0A0B]/75">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10 sm:mb-14 lg:mb-16">
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4">
@@ -417,7 +417,7 @@ export default function BelowFoldSections({
       </section>
 
       {/* Comparison Table */}
-      <section className="cv-auto py-14 sm:py-20 lg:py-24 bg-[#0F0F11]">
+      <section className="cv-auto relative z-10 py-14 sm:py-20 lg:py-24 bg-[#0F0F11]/75">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10 sm:mb-14 lg:mb-16">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-2.5 sm:mb-4">
@@ -487,7 +487,7 @@ export default function BelowFoldSections({
       </section>
 
       {/* Concierge + Exclusive Strategic Bonus Section */}
-      <section className="cv-auto py-14 sm:py-20 lg:py-24 bg-gradient-to-br from-yellow-400 via-yellow-500 to-amber-500">
+      <section className="cv-auto relative z-10 py-14 sm:py-20 lg:py-24 bg-gradient-to-br from-yellow-400 via-yellow-500 to-amber-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-center">
           <div className="text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-950/10 border border-zinc-950/20 text-zinc-950 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-4">
@@ -550,7 +550,7 @@ export default function BelowFoldSections({
       </section>
 
       {/* Deliverables */}
-      <section id="deliverables" className="cv-auto py-14 sm:py-20 lg:py-24 bg-[#0A0A0B]">
+      <section id="deliverables" className="cv-auto relative z-10 py-14 sm:py-20 lg:py-24 bg-[#0A0A0B]/75">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10 sm:mb-14 lg:mb-16">
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-5">
@@ -627,7 +627,7 @@ export default function BelowFoldSections({
       </section>
 
       {/* Connected Brokers Section */}
-      <section className="cv-auto relative py-14 sm:py-20 lg:py-24 bg-[#0F0F11] overflow-hidden border-t border-slate-900">
+      <section className="cv-auto relative z-10 py-14 sm:py-20 lg:py-24 bg-[#0F0F11]/75 overflow-hidden border-t border-slate-900">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-[radial-gradient(circle,rgba(234,179,8,0.08)_0%,transparent_70%)]" />
           <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-[radial-gradient(circle,rgba(217,119,6,0.07)_0%,transparent_70%)]" />
@@ -671,7 +671,7 @@ export default function BelowFoldSections({
       </section>
 
       {/* Testimonials */}
-      <section className="cv-auto py-14 sm:py-20 lg:py-24 bg-[#0A0A0B]">
+      <section className="cv-auto relative z-10 py-14 sm:py-20 lg:py-24 bg-[#0A0A0B]/75">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10 sm:mb-14 lg:mb-16">
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white">
@@ -728,7 +728,7 @@ export default function BelowFoldSections({
       {/* Pricing / Trial Section */}
       <section
         id="pricing"
-        className="cv-auto relative overflow-hidden py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-[#0A0A0B] to-[#0F0F11]"
+        className="cv-auto relative z-10 overflow-hidden py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-[#0A0A0B]/75 to-[#0F0F11]/75"
       >
         {/* Ambient Flying Assets in Background */}
         <div
@@ -870,7 +870,7 @@ export default function BelowFoldSections({
       </section>
 
       {/* FAQ Section */}
-      <section id="faq" className="cv-auto py-14 sm:py-20 lg:py-24 bg-[#0A0A0B] border-t border-slate-900">
+      <section id="faq" className="cv-auto relative z-10 py-14 sm:py-20 lg:py-24 bg-[#0A0A0B]/75 border-t border-slate-900">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10 sm:mb-12">
             <h2 className="text-2xl sm:text-4xl font-bold text-white mb-3">
@@ -921,7 +921,7 @@ export default function BelowFoldSections({
       </section>
 
       {/* Footer */}
-      <footer className="cv-auto py-10 sm:py-12 border-t border-slate-800">
+      <footer className="cv-auto relative z-10 py-10 sm:py-12 bg-[#0A0A0B]/75 border-t border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center gap-5">
           <AtlasBrandLockup size="sm" />
           <p className="text-slate-500 text-xs max-w-2xl leading-relaxed">

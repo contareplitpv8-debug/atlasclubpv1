@@ -168,14 +168,14 @@ export default function App() {
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#0A0A0B] text-slate-200 font-sans selection:bg-yellow-500/30">
-      {/* Subtle yellow cursor-following ambient glow */}
+      {/* Subtle yellow cursor-following ambient glow (strictly behind content) */}
       <div
         ref={mouseGlowRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-30 opacity-0 transition-opacity duration-300"
+        className="pointer-events-none fixed inset-0 z-[1] opacity-0 transition-opacity duration-300"
         style={{
           background:
-            'radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), rgba(250, 204, 21, 0.085), transparent 72%)',
+            'radial-gradient(380px circle at var(--mx, -999px) var(--my, -999px), rgba(250, 204, 21, 0.22), transparent 72%)',
         }}
       />
       {/* Navigation */}
@@ -295,7 +295,7 @@ export default function App() {
       )}
 
       {/* Hero Section */}
-      <section className="relative pt-20 pb-10 sm:pt-24 sm:pb-14 lg:pt-24 lg:pb-16 overflow-hidden">
+      <section className="relative z-10 pt-20 pb-10 sm:pt-24 sm:pb-14 lg:pt-24 lg:pb-16 bg-[#0A0A0B]/75 overflow-hidden">
         <div className="absolute inset-0 -z-10 pointer-events-none">
           <div className="absolute -top-24 -left-24 w-[65vw] sm:w-[45vw] h-[420px] bg-[radial-gradient(circle,rgba(234,179,8,0.13)_0%,transparent_70%)]" />
           <div className="absolute -bottom-24 -right-24 w-[65vw] sm:w-[45vw] h-[420px] bg-[radial-gradient(circle,rgba(217,119,6,0.12)_0%,transparent_70%)]" />
@@ -418,7 +418,7 @@ export default function App() {
       {/* Asset Marquee Carousel */}
       <section
         aria-label="Ativos e mercados monitorados"
-        className="relative py-5 sm:py-7 bg-[#0A0A0B] border-t border-white/[0.05] overflow-hidden"
+        className="relative z-10 py-5 sm:py-7 bg-[#0A0A0B]/75 border-t border-white/[0.05] overflow-hidden"
       >
         <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-28 bg-gradient-to-r from-[#0A0A0B] to-transparent z-10" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-28 bg-gradient-to-l from-[#0A0A0B] to-transparent z-10" />
