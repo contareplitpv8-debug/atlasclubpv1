@@ -34,9 +34,54 @@
   will-change: transform;
 }
 
+@keyframes float-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(8px, -16px, 0) rotate(-1deg);
+  }
+}
+
+@keyframes float-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(-10px, -14px, 0) rotate(7deg);
+  }
+}
+
+@keyframes float-drift-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(6px, 14px, 0) rotate(2deg);
+  }
+}
+
+.animate-float-a {
+  animation: float-drift-a 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-b {
+  animation: float-drift-b 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-c {
+  animation: float-drift-c 11s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-left,
-  .animate-marquee-right {
+  .animate-marquee-right,
+  .animate-float-a,
+  .animate-float-b,
+  .animate-float-c {
     animation: none;
   }
 }

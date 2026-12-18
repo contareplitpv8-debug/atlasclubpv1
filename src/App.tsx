@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import {
   TrendingUp,
   ShieldCheck,
@@ -95,12 +95,33 @@ export default function App() {
   const [vslOpen, setVslOpen] = useState(false);
   const [checkoutModalOpen, setCheckoutModalOpen] = useState(false);
   const [leadsModalOpen, setLeadsModalOpen] = useState(false);
+  const mouseGlowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('leads') === '1') {
       setLeadsModalOpen(true);
     }
+  }, []);
+
+  useEffect(() => {
+    const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || !mouseGlowRef.current) return;
+      mouseGlowRef.current.style.opacity = '1';
+      mouseGlowRef.current.style.setProperty('--mx', `${e.clientX}px`);
+      mouseGlowRef.current.style.setProperty('--my', `${e.clientY}px`);
+    };
+    const handlePointerLeave = () => {
+      if (mouseGlowRef.current) {
+        mouseGlowRef.current.style.opacity = '0';
+      }
+    };
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    document.addEventListener('mouseleave', handlePointerLeave);
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove);
+      document.removeEventListener('mouseleave', handlePointerLeave);
+    };
   }, []);
 
   useEffect(() => {
@@ -147,6 +168,16 @@ export default function App() {
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#0A0A0B] text-slate-200 font-sans selection:bg-yellow-500/30">
+      {/* Subtle yellow cursor-following ambient glow */}
+      <div
+        ref={mouseGlowRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-30 opacity-0 transition-opacity duration-300"
+        style={{
+          background:
+            'radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), rgba(250, 204, 21, 0.085), transparent 72%)',
+        }}
+      />
       {/* Navigation */}
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -399,10 +430,7 @@ export default function App() {
       </section>
 
       <Suspense fallback={<div className="min-h-[600px] bg-[#0D0D10]" aria-hidden="true" />}>
-        <BelowFoldSections
-          onOpenCheckout={() => setCheckoutModalOpen(true)}
-          onOpenLeads={() => setLeadsModalOpen(true)}
-        />
+        <BelowFoldSections onOpenCheckout={() => setCheckoutModalOpen(true)} />
       </Suspense>
 
       {checkoutModalOpen && (

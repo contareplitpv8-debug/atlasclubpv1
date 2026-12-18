@@ -189,12 +189,61 @@ const faqItems = [
   },
 ];
 
+const floatingAssets = [
+  {
+    ticker: 'BTC/USD',
+    tag: '+4,8%',
+    pos: 'top-10 left-[3%] lg:left-[8%]',
+    anim: 'animate-float-a',
+  },
+  {
+    ticker: 'NVDA',
+    tag: 'NASDAQ',
+    pos: 'top-[34%] left-[2%] lg:left-[6%]',
+    anim: 'animate-float-b',
+  },
+  {
+    ticker: 'EUR/USD',
+    tag: 'FOREX',
+    pos: 'bottom-[32%] left-[3%] lg:left-[9%]',
+    anim: 'animate-float-c',
+  },
+  {
+    ticker: 'XAU/USD',
+    tag: 'OURO',
+    pos: 'bottom-12 left-[5%] lg:left-[12%]',
+    anim: 'animate-float-a',
+  },
+  {
+    ticker: 'S&P 500',
+    tag: 'US500',
+    pos: 'top-12 right-[4%] lg:right-[9%]',
+    anim: 'animate-float-b',
+  },
+  {
+    ticker: 'AAPL',
+    tag: 'BIG TECH',
+    pos: 'top-[36%] right-[2%] lg:right-[6%]',
+    anim: 'animate-float-c',
+  },
+  {
+    ticker: 'USD/BRL',
+    tag: 'DÓLAR',
+    pos: 'bottom-[30%] right-[3%] lg:right-[9%]',
+    anim: 'animate-float-a',
+  },
+  {
+    ticker: 'ETH/USD',
+    tag: 'CRIPTO',
+    pos: 'bottom-10 right-[5%] lg:right-[13%]',
+    anim: 'animate-float-b',
+  },
+];
+
 export default function BelowFoldSections({
   onOpenCheckout,
-  onOpenLeads,
 }: {
   onOpenCheckout: () => void;
-  onOpenLeads: () => void;
 }) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -677,113 +726,143 @@ export default function BelowFoldSections({
       </section>
 
       {/* Pricing / Trial Section */}
-      <section id="pricing" className="cv-auto py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-[#0A0A0B] to-[#0F0F11]">
-        <div className="max-w-3xl lg:max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative p-[2px] sm:p-1 rounded-[24px] sm:rounded-[32px] bg-gradient-to-br from-yellow-400 via-amber-500 to-yellow-700 shadow-2xl shadow-yellow-500/20">
-            <div className="bg-[#0A0A0B] rounded-[22px] sm:rounded-[30px] p-6 sm:p-10 md:p-12 text-center">
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 sm:mb-4">
+      <section
+        id="pricing"
+        className="cv-auto relative overflow-hidden py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-[#0A0A0B] to-[#0F0F11]"
+      >
+        {/* Ambient Flying Assets in Background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 overflow-hidden"
+        >
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] bg-[radial-gradient(circle,rgba(250,204,21,0.09)_0%,transparent_70%)]" />
+          {floatingAssets.map((asset, i) => (
+            <div
+              key={asset.ticker}
+              className={`hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-[#131419]/80 border border-white/[0.08] shadow-[0_8px_28px_rgba(0,0,0,0.45)] backdrop-blur-sm absolute ${asset.pos} ${asset.anim} ${
+                i >= 4 ? 'opacity-65 lg:opacity-80' : 'opacity-60 lg:opacity-75'
+              }`}
+            >
+              <span className="w-2 h-2 rounded-full bg-yellow-400/90 shadow-[0_0_8px_rgba(250,204,21,0.8)]" />
+              <div className="leading-none">
+                <span className="block text-xs font-bold text-white tracking-wide">
+                  {asset.ticker}
+                </span>
+                <span className="block text-[9px] font-semibold text-yellow-400/80 uppercase tracking-wider mt-0.5">
+                  {asset.tag}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="relative z-10 max-w-lg sm:max-w-[540px] mx-auto px-4 sm:px-6">
+          <div className="relative p-[1.5px] sm:p-[2px] rounded-[22px] sm:rounded-[28px] bg-gradient-to-br from-yellow-400 via-amber-500 to-yellow-700 shadow-2xl shadow-yellow-500/20">
+            <div className="bg-[#0A0A0B] rounded-[20px] sm:rounded-[26px] p-5 sm:p-7 md:p-8 text-center">
+              <h2 className="text-xl sm:text-3xl font-bold text-white mb-2">
                 Entre para o Atlas Club
               </h2>
-              <p className="text-slate-400 mb-6 sm:mb-8 text-sm sm:text-base lg:text-lg max-w-xl mx-auto">
+              <p className="text-slate-400 mb-5 text-xs sm:text-sm max-w-sm mx-auto leading-relaxed">
                 Acesso total ao Raio-X Global, 130+ fontes consolidadas e Concierge Dedicado.
               </p>
 
               {/* Platform Dashboard Mockup */}
-              <div className="mb-7 sm:mb-9">
-                <div className="relative w-full max-w-lg sm:max-w-xl mx-auto rounded-xl sm:rounded-2xl overflow-hidden border border-yellow-400/30 bg-[#0D0D10] shadow-[0_14px_40px_rgba(250,204,21,0.15)]">
+              <div className="mb-5 sm:mb-6">
+                <div className="relative w-full max-w-xs sm:max-w-sm mx-auto rounded-xl overflow-hidden border border-yellow-400/30 bg-[#0D0D10] shadow-[0_12px_32px_rgba(250,204,21,0.14)]">
                   <picture>
                     <source
-                      srcSet="/assets/optimized/dashboard-mockup-sm.webp 600w, /assets/optimized/dashboard-mockup.webp 1152w"
-                      sizes="(max-width: 640px) 92vw, 576px"
+                      srcSet="/assets/optimized/atlas-dashboard-sm.webp 600w, /assets/optimized/atlas-dashboard.webp 1152w"
+                      sizes="(max-width: 640px) 84vw, 384px"
                       type="image/webp"
                     />
                     <img
-                      src="/assets/optimized/dashboard-mockup.jpg"
+                      src="/src/assets/images/atlas_dashboard_mockup_1797602956747.jpg"
                       alt="Plataforma Atlas Club — Rastreador de Oportunidades"
                       width={1152}
-                      height={588}
+                      height={648}
                       loading="lazy"
                       decoding="async"
+                      referrerPolicy="no-referrer"
                       className="w-full h-auto block object-cover"
                     />
                   </picture>
                 </div>
               </div>
 
-              <div className="flex flex-col items-center justify-center mb-7 sm:mb-10">
-                <div className="flex items-baseline gap-2 mb-2">
-                  <span className="text-slate-500 text-lg sm:text-2xl line-through">R$ 997</span>
-                  <span className="text-4xl sm:text-6xl font-extrabold text-white">R$ 497</span>
-                  <span className="text-slate-400 text-base sm:text-xl">/ano</span>
+              <div className="flex flex-col items-center justify-center mb-5 sm:mb-6">
+                <div className="flex items-baseline gap-2 mb-1.5">
+                  <span className="text-slate-500 text-sm sm:text-lg line-through">R$ 997</span>
+                  <span className="text-3xl sm:text-5xl font-extrabold text-white">R$ 497</span>
+                  <span className="text-slate-400 text-sm sm:text-base">/ano</span>
                 </div>
-                <p className="text-slate-200 font-semibold text-sm sm:text-base mb-1.5">
+                <p className="text-slate-200 font-semibold text-xs sm:text-sm mb-1">
                   em até 12x no cartão ou à vista no Pix
                 </p>
-                <p className="text-yellow-400 font-semibold text-xs sm:text-sm uppercase tracking-wider">
+                <p className="text-yellow-400 font-semibold text-[11px] sm:text-xs uppercase tracking-wider">
                   Cobrado anualmente somente após o teste grátis de 7 dias
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-left mb-8 sm:mb-10 max-w-xl mx-auto">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 text-left mb-6 max-w-md mx-auto">
                 {[
                   'Acesso Total ao Raio-X Global',
-                  'Notícias + Livro de Ofertas em Tempo Real',
-                  '130+ Fontes de Mercado Consolidadas',
-                  'Rastreador de Oportunidades e Carteiras',
-                  'Sistema de Alertas Institucionais',
+                  'Notícias + Livro de Ofertas ao vivo',
+                  '130+ Fontes Consolidadas',
+                  'Rastreador de Oportunidades',
+                  'Alertas Institucionais',
                   'Relatórios Diários de Liquidez',
-                  'Comunidade Privada no WhatsApp',
-                  'Teste Grátis de 7 Dias Sem Risco',
+                  'Comunidade Privada WhatsApp',
+                  '7 Dias Grátis Sem Risco',
                 ].map((feature, i) => (
                   <div
                     key={i}
-                    className="flex items-center gap-2.5 sm:gap-3 text-slate-300 text-xs sm:text-sm md:text-base"
+                    className="flex items-center gap-2 text-slate-300 text-xs sm:text-[13px]"
                   >
-                    <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-400 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-yellow-400 shrink-0" />
                     <span>{feature}</span>
                   </div>
                 ))}
-                <div className="sm:col-span-2 flex items-center justify-start sm:justify-center gap-2.5 text-white font-semibold text-xs sm:text-sm md:text-base pt-1">
-                  <Star className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-400 fill-current shrink-0" />
-                  <span>Bônus Exclusivo: Sessão com Analista Estratégico + Concierge</span>
+                <div className="sm:col-span-2 flex items-center justify-start sm:justify-center gap-2 text-white font-semibold text-xs sm:text-[13px] pt-1">
+                  <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-yellow-400 fill-current shrink-0" />
+                  <span>Bônus: Sessão com Analista Estratégico + Concierge</span>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={onOpenCheckout}
-                className="w-full py-3.5 sm:py-5 px-4 bg-yellow-400 text-zinc-950 rounded-xl sm:rounded-2xl font-bold text-base sm:text-xl hover:bg-yellow-300 transition-colors shadow-xl shadow-yellow-500/30 flex items-center justify-center gap-2 sm:gap-3 group cursor-pointer"
+                className="w-full py-3 sm:py-3.5 px-4 bg-yellow-400 text-zinc-950 rounded-xl font-bold text-sm sm:text-base hover:bg-yellow-300 transition-colors shadow-xl shadow-yellow-500/30 flex items-center justify-center gap-2 group cursor-pointer"
               >
                 <span>Começar Meu Teste Grátis de 7 Dias</span>
-                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 group-hover:translate-x-1 transition-transform shrink-0" />
+                <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform shrink-0" />
               </button>
 
-              <div className="mt-4 sm:mt-6 text-slate-400 text-xs sm:text-sm flex flex-wrap items-center justify-center gap-2">
+              <div className="mt-4 text-slate-400 text-[11px] sm:text-xs flex flex-wrap items-center justify-center gap-2">
                 <span className="inline-flex items-center gap-1.5">
-                  <Lock className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                  <Lock className="w-3 h-3 text-slate-500 shrink-0" />
                   <span>Checkout Seguro via</span>
                 </span>
                 <img
                   src="/assets/hotmart-logo.svg"
                   alt="Hotmart"
-                  width={96}
-                  height={24}
+                  width={84}
+                  height={20}
                   loading="lazy"
                   decoding="async"
-                  className="h-5 sm:h-6 w-auto inline-block"
+                  className="h-4 sm:h-5 w-auto inline-block"
                 />
                 <span className="text-slate-500">· Sem cobranças até o 8º dia.</span>
               </div>
             </div>
           </div>
 
-          <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-slate-400 text-xs sm:text-sm">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-yellow-400 shrink-0" />
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-slate-400 text-xs">
+            <div className="flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-yellow-400 shrink-0" />
               <span>Teste Grátis de 7 Dias</span>
             </div>
-            <div className="flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-yellow-400 shrink-0" />
+            <div className="flex items-center gap-1.5">
+              <CreditCard className="w-3.5 h-3.5 text-yellow-400 shrink-0" />
               <span>Acesso Digital Instantâneo</span>
             </div>
           </div>
@@ -850,16 +929,8 @@ export default function BelowFoldSections({
             inteligência para auxiliar na tomada de decisão. Não somos consultores financeiros
             registrados. Resultados passados não são indicativos de resultados futuros.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 text-slate-600 text-[11px] uppercase tracking-widest">
-            <span>© 2026 Atlas Club Intelligence. Todos os direitos reservados.</span>
-            <span aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={onOpenLeads}
-              className="text-slate-600 hover:text-slate-400 transition-colors cursor-pointer uppercase tracking-widest"
-            >
-              Recuperação de Vendas
-            </button>
+          <div className="text-slate-600 text-[11px] uppercase tracking-widest">
+            © 2026 Atlas Club Intelligence. Todos os direitos reservados.
           </div>
         </div>
       </footer>
