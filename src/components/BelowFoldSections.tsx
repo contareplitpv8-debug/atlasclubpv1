@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import {
   TrendingUp,
   ShieldCheck,
   Zap,
   Globe,
   ChevronRight,
+  ChevronDown,
   CheckCircle2,
   XCircle,
   BarChart3,
@@ -152,6 +154,33 @@ function BrokerCard({ broker }: { broker: BrokerItem }) {
   );
 }
 
+const faqItems = [
+  {
+    q: 'Como funciona o teste grátis de 7 dias?',
+    a: 'Você libera seu acesso completo imediatamente via Hotmart sem pagar nada hoje. São 7 dias inteiros para explorar o dashboard, testar o Rastreador de Oportunidades, conversar com o Concierge e participar da Comunidade Privada no WhatsApp. Se decidir não continuar, basta cancelar antes do 8º dia e nada será cobrado.',
+  },
+  {
+    q: 'Qual é o valor após o período de teste?',
+    a: 'Somente após os 7 dias gratuitos é feita a cobrança anual de R$ 497/ano (com desconto sobre o valor padrão de R$ 997), podendo ser parcelada em até 12x no cartão ou paga à vista no Pix.',
+  },
+  {
+    q: 'Preciso ficar horas olhando gráficos ou ter muita experiência?',
+    a: 'Não. O Atlas Club foi desenvolvido justamente para quem trabalha ou administra uma empresa e não tem tempo para ler dezenas de relatórios por dia. O painel cruza notícias globais, livro de ofertas e 130+ fontes em tempo real e entrega a leitura objetiva com ativo, ponto de entrada, alvo e stop.',
+  },
+  {
+    q: 'Quais mercados e corretoras posso utilizar?',
+    a: 'Você acompanha oportunidades em ações americanas, criptomoedas, dólar, forex, CFDs, commodities, índices globais e ETFs, operando pela sua corretora preferida — como Binance, Coinbase, Bybit, KuCoin, Avenue, Pepperstone, XM, Hantec Markets e BlackBull Markets.',
+  },
+  {
+    q: 'Como funciona o Concierge e a Comunidade Privada no WhatsApp?',
+    a: 'Todo membro recebe acompanhamento para validar ordens e ajustar a trava de risco de acordo com o tamanho da sua banca, além de acesso à comunidade fechada no WhatsApp — um ambiente moderado por analistas para alertas rápidos e networking sem ruído.',
+  },
+  {
+    q: 'Posso cancelar fácil se não gostar?',
+    a: 'Sim. Você pode cancelar a qualquer momento com poucos cliques diretamente pela Hotmart ou pelo nosso suporte dentro dos 7 dias de teste, sem multas e sem burocracia.',
+  },
+];
+
 export default function BelowFoldSections({
   onOpenCheckout,
   onOpenLeads,
@@ -159,6 +188,8 @@ export default function BelowFoldSections({
   onOpenCheckout: () => void;
   onOpenLeads: () => void;
 }) {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
   return (
     <>
       {/* Gap Section: Varejo vs Institucional */}
@@ -747,6 +778,57 @@ export default function BelowFoldSections({
               <CreditCard className="w-4 h-4 text-yellow-400 shrink-0" />
               <span>Acesso Digital Instantâneo</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section id="faq" className="cv-auto py-14 sm:py-20 lg:py-24 bg-[#0A0A0B] border-t border-slate-900">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10 sm:mb-12">
+            <h2 className="text-2xl sm:text-4xl font-bold text-white mb-3">
+              Perguntas <span className="text-yellow-400">Frequentes</span>
+            </h2>
+            <p className="text-slate-400 text-sm sm:text-base">
+              Tire suas últimas dúvidas antes de liberar seus 7 dias grátis.
+            </p>
+          </div>
+
+          <div className="space-y-3 sm:space-y-4">
+            {faqItems.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={idx}
+                  className={`rounded-2xl border transition-colors ${
+                    isOpen
+                      ? 'bg-[#121216] border-yellow-400/40'
+                      : 'bg-[#0F0F12] border-slate-800/90 hover:border-slate-700'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer"
+                  >
+                    <span className="text-sm sm:text-base font-bold text-white leading-snug">
+                      {item.q}
+                    </span>
+                    <ChevronDown
+                      className={`w-5 h-5 shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-yellow-400' : 'text-slate-400'
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 text-xs sm:text-sm md:text-base text-slate-400 leading-relaxed">
+                      {item.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
