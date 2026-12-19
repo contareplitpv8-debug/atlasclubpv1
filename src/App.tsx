@@ -186,19 +186,19 @@ export default function App() {
             : 'bg-transparent py-4 sm:py-6'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-          <a href="#" aria-label="Atlas Club Intelligence — Início">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center md:grid md:grid-cols-[1fr_auto_1fr] gap-4 lg:gap-8">
+          <a href="#" aria-label="Atlas Club Intelligence — Início" className="shrink-0 justify-self-start">
             <AtlasBrandLockup />
           </a>
 
-          <div className="hidden md:flex items-center gap-7 lg:gap-8 text-sm font-medium text-slate-400">
+          <div className="hidden md:flex items-center justify-self-center gap-8 lg:gap-10 text-sm font-medium text-zinc-400">
             <a
               href="#mechanism"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection('mechanism');
               }}
-              className="hover:text-white transition-colors"
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               Mecanismo
             </a>
@@ -208,7 +208,7 @@ export default function App() {
                 e.preventDefault();
                 scrollToSection('toolkit');
               }}
-              className="hover:text-white transition-colors"
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               Ferramentas
             </a>
@@ -218,17 +218,30 @@ export default function App() {
                 e.preventDefault();
                 scrollToSection('deliverables');
               }}
-              className="hover:text-white transition-colors"
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               Entregas
             </a>
+            <a
+              href="#faq"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('faq');
+              }}
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
+            >
+              FAQ
+            </a>
+          </div>
+
+          <div className="hidden md:flex items-center justify-self-end shrink-0">
             <a
               href="#pricing"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection('pricing');
               }}
-              className="bg-yellow-400 text-zinc-950 font-semibold px-5 py-2 rounded-full hover:bg-yellow-300 transition-colors shadow-lg shadow-yellow-500/20"
+              className="bg-yellow-400 text-zinc-950 font-semibold text-sm px-5 py-2 rounded-full hover:bg-yellow-300 transition-colors shadow-lg shadow-yellow-500/20 whitespace-nowrap shrink-0"
             >
               Obter Acesso
             </a>
@@ -281,6 +294,17 @@ export default function App() {
             Entregas
           </a>
           <a
+            href="#faq"
+            onClick={(e) => {
+              e.preventDefault();
+              setIsMenuOpen(false);
+              scrollToSection('faq');
+            }}
+            className="py-2 text-slate-200 hover:text-yellow-400 transition-colors"
+          >
+            FAQ
+          </a>
+          <a
             href="#pricing"
             onClick={(e) => {
               e.preventDefault();
@@ -302,7 +326,7 @@ export default function App() {
         </div>
 
         <div className="max-w-4xl lg:max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-[1.6rem] leading-[1.15] sm:text-3xl md:text-4xl lg:text-[2.75rem] xl:text-5xl font-extrabold text-white tracking-tight mb-4 sm:mb-5">
+          <h1 className="text-[1.75rem] leading-[1.15] sm:text-4xl md:text-[2.6rem] lg:text-5xl font-extrabold text-white tracking-tight mb-4 sm:mb-5">
             Pare de Adivinhar. <br />
             <span className="bg-gradient-to-r from-yellow-300 to-yellow-500 bg-clip-text text-transparent">
               Comece a Executar com Precisão.
@@ -388,23 +412,24 @@ export default function App() {
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm md:text-base lg:text-lg text-slate-400 max-w-xl lg:max-w-2xl mx-auto mb-5 sm:mb-6 leading-relaxed">
-            O dashboard <span className="text-white font-semibold">Atlas Club</span> cruza{' '}
+          <p className="text-xs sm:text-sm md:text-[15px] lg:text-base text-slate-400 max-w-lg md:max-w-xl mx-auto mb-5 sm:mb-6 leading-relaxed">
+            O <span className="text-white font-semibold">Atlas Club</span> cruza{' '}
             <span className="text-white font-semibold">
               notícias globais, livro de ofertas e 130+ fontes institucionais
             </span>{' '}
             <span className="text-slate-300">
               (como Bloomberg, Goldman Sachs, J.P. Morgan, BlackRock e grandes fundos)
             </span>{' '}
-            tudo ao mesmo tempo e em tempo real entregando a decisão final pronta para execução.
+            tudo em tempo real entregando o consenso final para{' '}
+            <span className="text-white font-semibold">se posicionar antes do varejo.</span>
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 max-w-md sm:max-w-none mx-auto">
             <button
               onClick={handleCTA}
-              className="w-full sm:w-auto px-6 py-3 sm:px-7 sm:py-3.5 bg-yellow-400 text-zinc-950 rounded-xl font-bold text-sm sm:text-base hover:bg-yellow-300 transition-colors flex items-center justify-center gap-2 group shadow-xl shadow-yellow-500/20 cursor-pointer"
+              className="w-full sm:w-auto px-6 py-3 sm:px-7 sm:py-3.5 bg-yellow-400 text-zinc-950 rounded-xl font-bold text-sm sm:text-base hover:bg-yellow-300 transition-colors flex items-center justify-center gap-2 group shadow-xl shadow-yellow-500/20 cursor-pointer whitespace-nowrap"
             >
-              <span>Comece seu Teste Grátis de 7 Dias</span>
+              <span>Teste Grátis de 7 Dias</span>
               <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform shrink-0" />
             </button>
             <div className="flex items-center justify-center gap-2 text-slate-500 text-xs sm:text-sm">
