@@ -17,6 +17,7 @@ import {
   CreditCard,
   Star,
   Users,
+  Cpu,
 } from 'lucide-react';
 import { AtlasBrandLockup } from './AtlasLogo';
 
@@ -161,11 +162,11 @@ const faqItems = [
   },
   {
     q: 'Qual a diferença entre o Atlas Club e os relatórios gratuitos das corretoras?',
-    a: 'Os relatórios individuais ficam espalhados nos sites de dezenas de instituições — e o Atlas Club monitora exatamente essas fontes. A diferença é o que acontece em tempo real: nosso painel lê mais de 130 fontes institucionais simultaneamente, cruza com notícias globais e livro de ofertas, calcula o grau de consenso e organiza tudo por ativo. O que levaria horas de leitura manual aparece em segundos pronto para execução.',
+    a: 'Os relatórios individuais ficam espalhados nos sites de dezenas de instituições — e o Atlas Club monitora exatamente essas fontes. A diferença é o que acontece depois da coleta: a Vega lê relatórios de mais de 130 fontes institucionais simultaneamente, cruza com notícias globais e livro de ofertas, calcula o grau de consenso e organiza tudo por ativo. O que levaria horas de leitura manual aparece em 30 segundos.',
   },
   {
     q: 'O Atlas Club é diferente de uma casa de análise tradicional?',
-    a: 'Sim — e essa diferença é estrutural. Casas de análise tradicionais entregam a opinião isolada de um único analista, deixando você refém de um único viés. O Atlas Club monitora onde mais de 130 bancos, gestoras e corretoras convergem e divergem ao vivo, cruzando com livro de ofertas e notícias globais para você enxergar o panorama completo e executar com muito mais contexto e segurança.',
+    a: 'Sim — e essa diferença é estrutural. Casas de análise tradicionais entregam a opinião isolada de um único analista, deixando você refém de um único viés. A Vega monitora onde mais de 130 bancos, gestoras e corretoras convergem e divergem ao vivo, cruzando com livro de ofertas e notícias globais para você enxergar o panorama completo e decidir com muito mais contexto.',
   },
   {
     q: 'O Atlas Club funciona para quem está começando ou não tem tempo de olhar gráficos?',
@@ -240,12 +241,59 @@ const floatingAssets = [
   },
 ];
 
+const vegaSamples = [
+  {
+    ticker: 'BTC/USD',
+    market: 'Criptoativo',
+    bias: 'Consenso: Compra',
+    buy: 74,
+    hold: 18,
+    sell: 8,
+    sources: '134 fontes cruzadas',
+    summary:
+      'Fluxo comprador sustentado no livro de ofertas de exchanges Tier-1 com convergência positiva em relatórios macro e entradas líquidas em ETFs spot.',
+    entry: 'Suporte institucional',
+    target: 'Resistência macro',
+    stop: 'Abaixo da liquidez curta',
+  },
+  {
+    ticker: 'NVDA',
+    market: 'Ação Americana',
+    bias: 'Consenso: Compra',
+    buy: 81,
+    hold: 14,
+    sell: 5,
+    sources: '128 fontes cruzadas',
+    summary:
+      'Revisões de lucro acima da média entre bancos de investimento globais, volume institucional crescente e notícias setoriais de demanda em IA favoráveis.',
+    entry: 'Retração técnica',
+    target: 'Alvo médio institucional',
+    stop: 'Perda de suporte semanal',
+  },
+  {
+    ticker: 'EUR/USD',
+    market: 'Forex',
+    bias: 'Consenso: Neutro / Atenção',
+    buy: 38,
+    hold: 42,
+    sell: 20,
+    sources: '131 fontes cruzadas',
+    summary:
+      'Divergência entre sinalizações de política monetária dos EUA e Zona do Euro. A Vega sinaliza aguardar confirmação de volume antes de assumir exposição direcional.',
+    entry: 'Aguardar rompimento',
+    target: 'Topo da faixa semanal',
+    stop: 'Falso rompimento inferior',
+  },
+];
+
 export default function BelowFoldSections({
   onOpenCheckout,
 }: {
   onOpenCheckout: () => void;
 }) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [vegaIdx, setVegaIdx] = useState(0);
+  const activeVega = vegaSamples[vegaIdx];
 
   return (
     <>
@@ -279,7 +327,7 @@ export default function BelowFoldSections({
                 <div className="flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl bg-[#1B180D] border border-yellow-400/25">
                   <CheckCircle2 className="text-yellow-400 w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
                   <p className="text-white font-medium text-xs sm:text-sm md:text-base">
-                    Atlas Club: notícias, livro de ofertas e 130+ fontes cruzados em tempo real
+                    Atlas Club: o que levaria horas de leitura aparece em 30 segundos consolidado por ativo
                   </p>
                 </div>
               </div>
@@ -337,7 +385,7 @@ export default function BelowFoldSections({
               {
                 step: '03',
                 title: 'Filtragem',
-                desc: 'Nosso algoritmo remove a volatilidade e as armadilhas de liquidez (fake-outs) do varejo.',
+                desc: 'A Vega remove a volatilidade e as armadilhas de liquidez (fake-outs) do varejo.',
                 icon: Zap,
               },
               {
@@ -363,6 +411,138 @@ export default function BelowFoldSections({
                 <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">{item.desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Meet Vega — Proprietary AI Section */}
+      <section
+        id="vega"
+        className="cv-auto relative z-10 py-14 sm:py-20 lg:py-24 bg-[#0D0D10]/75 border-y border-slate-900"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-5 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 text-yellow-400 text-xs font-bold uppercase tracking-[0.16em] mb-4">
+                <Cpu className="w-4 h-4 shrink-0" />
+                <span>Inteligência Artificial Proprietária</span>
+              </div>
+              <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-bold text-white mb-4 leading-tight">
+                Conheça a <span className="text-yellow-400">Vega</span>
+              </h2>
+              <p className="text-slate-400 text-sm sm:text-base lg:text-lg mb-6 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                A <strong className="text-white">Vega</strong> é a IA do Atlas Club treinada para
+                fazer o trabalho pesado que nenhum humano consegue: ler relatórios de mais de 130
+                bancos, gestoras e corretoras, cruzar com livro de ofertas e notícias globais e
+                organizar tudo em uma leitura objetiva em <strong className="text-white">30 segundos</strong>.
+              </p>
+
+              <div className="space-y-3 max-w-md mx-auto lg:mx-0 text-left">
+                {[
+                  'Lê 130+ fontes institucionais simultaneamente',
+                  'Filtra ruído, hype e armadilhas de liquidez',
+                  'Entrega consenso claro sem viés de um único analista',
+                ].map((point) => (
+                  <div key={point} className="flex items-start gap-2.5 text-slate-300 text-xs sm:text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-yellow-400 shrink-0 mt-0.5" />
+                    <span>{point}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="rounded-2xl sm:rounded-3xl bg-[#111114] border border-slate-800 p-5 sm:p-7">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800/90 mb-5">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-xl bg-yellow-400/10 border border-yellow-400/30 flex items-center justify-center text-yellow-400">
+                      <Cpu className="w-4 h-4" />
+                    </div>
+                    <div className="text-left">
+                      <div className="text-sm font-bold text-white leading-none">Vega · Leitura Consolidada</div>
+                      <div className="text-[11px] text-slate-500 mt-1">
+                        Exemplo ilustrativo de análise por ativo
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 bg-[#0A0A0B] p-1 rounded-xl border border-slate-800">
+                    {vegaSamples.map((sample, idx) => (
+                      <button
+                        key={sample.ticker}
+                        type="button"
+                        onClick={() => setVegaIdx(idx)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                          vegaIdx === idx
+                            ? 'bg-yellow-400 text-zinc-950'
+                            : 'text-slate-400 hover:text-white'
+                        }`}
+                      >
+                        {sample.ticker}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-5 text-left">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div>
+                      <span className="text-lg sm:text-xl font-bold text-white">
+                        {activeVega.ticker}
+                      </span>
+                      <span className="text-xs text-slate-500 ml-2">
+                        {activeVega.market} · {activeVega.sources}
+                      </span>
+                    </div>
+                    <span className="text-xs sm:text-sm font-bold text-yellow-400">
+                      {activeVega.bias}
+                    </span>
+                  </div>
+
+                  {/* Consensus Bar */}
+                  <div className="space-y-2">
+                    <div className="h-2.5 w-full rounded-full bg-slate-800 overflow-hidden flex">
+                      <div
+                        className="h-full bg-emerald-500 transition-all duration-300"
+                        style={{ width: `${activeVega.buy}%` }}
+                      />
+                      <div
+                        className="h-full bg-yellow-400 transition-all duration-300"
+                        style={{ width: `${activeVega.hold}%` }}
+                      />
+                      <div
+                        className="h-full bg-red-500/80 transition-all duration-300"
+                        style={{ width: `${activeVega.sell}%` }}
+                      />
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-400 tabular-nums">
+                      <span>Compra: <strong className="text-emerald-400">{activeVega.buy}%</strong></span>
+                      <span>Manter: <strong className="text-yellow-400">{activeVega.hold}%</strong></span>
+                      <span>Venda: <strong className="text-red-400">{activeVega.sell}%</strong></span>
+                    </div>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed bg-[#16161A] border border-slate-800/80 rounded-xl p-4">
+                    {activeVega.summary}
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div className="p-3 rounded-xl bg-[#0B0B0D] border border-slate-800">
+                      <span className="block text-slate-500 mb-0.5">Entrada</span>
+                      <span className="font-semibold text-white">{activeVega.entry}</span>
+                    </div>
+                    <div className="p-3 rounded-xl bg-[#0B0B0D] border border-slate-800">
+                      <span className="block text-slate-500 mb-0.5">Alvo</span>
+                      <span className="font-semibold text-white">{activeVega.target}</span>
+                    </div>
+                    <div className="p-3 rounded-xl bg-[#0B0B0D] border border-slate-800">
+                      <span className="block text-slate-500 mb-0.5">Stop Técnico</span>
+                      <span className="font-semibold text-white">{activeVega.stop}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -684,20 +864,20 @@ export default function BelowFoldSections({
               {
                 name: 'Ricardo M.',
                 role: 'Investidor Privado',
-                text: 'Sempre dependi de gurus do YouTube e perdi muito dinheiro. O Atlas Club mudou meu jogo porque agora eu vejo o que as instituições estão fazendo, não o que o guru acha.',
-                profit: '+24% em 30 dias',
+                text: 'Sempre dependi de opiniões soltas no YouTube e tomava decisões no escuro. Hoje bato o olho no painel em segundos e vejo onde as instituições convergem antes de montar posição.',
+                profit: 'Economia de 2h por dia',
               },
               {
                 name: 'Ana Paula S.',
                 role: 'Trader Independente',
-                text: 'O diferencial para mim foi o Concierge. Ter alguém para validar se eu estava montando a ordem certa me deu a confiança que eu nunca tive operando sozinha.',
-                profit: '+18% em 30 dias',
+                text: 'O diferencial para mim foi o Concierge. Ter um analista para revisar se eu estava ajustando risco e stop corretamente me deu a disciplina que faltava operando sozinha.',
+                profit: 'Execução com trava de risco',
               },
               {
                 name: 'Marcos V.',
                 role: 'Empresário',
-                text: 'Não tenho tempo para estudar gráficos. Recebo o sinal, falo com meu analista e executo. É a primeira vez que sinto que tenho a vantagem do mercado.',
-                profit: '+31% em 30 dias',
+                text: 'Não tenho tempo para ler dezenas de relatórios ou ficar no gráfico. Vejo o consenso consolidado, valido com o Concierge e tomo decisões sem ruído.',
+                profit: 'Leitura em 30 segundos',
               },
             ].map((t, i) => (
               <div
@@ -705,8 +885,8 @@ export default function BelowFoldSections({
                 className="p-6 sm:p-7 lg:p-8 rounded-2xl sm:rounded-3xl bg-[#161618] border border-slate-800 flex flex-col justify-between"
               >
                 <div>
-                  <div className="inline-flex items-center gap-1 text-green-400 text-xs font-bold mb-3 sm:mb-4">
-                    <ArrowUpRight className="w-3.5 h-3.5" /> {t.profit}
+                  <div className="inline-flex items-center gap-1 text-yellow-400 text-xs font-bold mb-3 sm:mb-4">
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" /> {t.profit}
                   </div>
                   <p className="text-slate-300 italic text-sm sm:text-base mb-6 leading-relaxed">
                     "{t.text}"
@@ -805,7 +985,7 @@ export default function BelowFoldSections({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 text-left mb-6 max-w-md mx-auto">
                 {[
-                  'Acesso Total ao Raio-X Global',
+                  'IA Vega — Consenso em 30s',
                   'Notícias + Livro de Ofertas ao vivo',
                   '130+ Fontes Consolidadas',
                   'Rastreador de Oportunidades',

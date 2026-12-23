@@ -320,10 +320,6 @@ export default function App() {
 
       {/* Hero Section */}
       <section className="relative z-10 pt-20 pb-10 sm:pt-24 sm:pb-14 lg:pt-24 lg:pb-16 bg-[#0A0A0B]/75 overflow-hidden">
-        <div className="absolute inset-0 -z-10 pointer-events-none">
-          <div className="absolute -top-24 -left-24 w-[65vw] sm:w-[45vw] h-[420px] bg-[radial-gradient(circle,rgba(234,179,8,0.13)_0%,transparent_70%)]" />
-          <div className="absolute -bottom-24 -right-24 w-[65vw] sm:w-[45vw] h-[420px] bg-[radial-gradient(circle,rgba(217,119,6,0.12)_0%,transparent_70%)]" />
-        </div>
 
         <div className="max-w-4xl lg:max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-[1.75rem] leading-[1.15] sm:text-4xl md:text-[2.6rem] lg:text-5xl font-extrabold text-white tracking-tight mb-4 sm:mb-5">
@@ -335,21 +331,34 @@ export default function App() {
 
           {/* VSL Presentation Container */}
           <div className="mb-4 sm:mb-5 max-w-xl lg:max-w-2xl mx-auto">
-            <div className="relative aspect-video bg-[#111114] rounded-2xl sm:rounded-3xl border border-white/10 shadow-2xl overflow-hidden">
+            <div className="relative aspect-video bg-[#111114] rounded-2xl sm:rounded-3xl border border-white/10 overflow-hidden">
               {!vslOpen ? (
                 <button
                   type="button"
                   onClick={() => setVslOpen(true)}
-                  className="absolute inset-0 w-full h-full flex flex-col items-center justify-center text-center p-4 sm:p-6 group cursor-pointer bg-gradient-to-b from-white/[0.02] to-black/60 hover:bg-black/40 transition-colors"
+                  className="absolute inset-0 w-full h-full flex flex-col items-center justify-center text-center p-4 sm:p-6 group cursor-pointer hover:bg-white/[0.02] transition-colors overflow-hidden"
                 >
-                  <div className="w-12 h-12 sm:w-16 sm:h-16 bg-yellow-400 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(250,204,21,0.35)] group-hover:scale-105 transition-transform">
+                  <picture aria-hidden="true" className="absolute inset-0 pointer-events-none">
+                    <source srcSet="/assets/optimized/atlas-dashboard.webp" type="image/webp" />
+                    <img
+                      src="/assets/optimized/atlas-dashboard.webp"
+                      alt=""
+                      width={1152}
+                      height={648}
+                      loading="eager"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover opacity-20 group-hover:opacity-28 transition-opacity"
+                    />
+                  </picture>
+                  <div className="relative z-10 w-12 h-12 sm:w-16 sm:h-16 bg-yellow-400 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform">
                     <Play className="text-zinc-950 w-5 h-5 sm:w-7 sm:h-7 fill-current ml-0.5 sm:ml-1" />
                   </div>
-                  <p className="mt-2.5 sm:mt-3 text-white font-semibold text-sm sm:text-base">
-                    Assista à Apresentação
+                  <p className="relative z-10 mt-2.5 sm:mt-3 text-white font-semibold text-sm sm:text-base">
+                    Veja a Plataforma por Dentro
                   </p>
-                  <p className="text-slate-400 text-[11px] sm:text-xs mt-1 max-w-md">
-                    Descubra como automatizar sua leitura de mercado com convergência institucional
+                  <p className="relative z-10 text-slate-300 text-[11px] sm:text-xs mt-1 max-w-md">
+                    Como 130+ fontes viram uma leitura consolidada em 30 segundos
                   </p>
                 </button>
               ) : (
@@ -413,21 +422,23 @@ export default function App() {
           </div>
 
           <p className="text-xs sm:text-sm md:text-[15px] lg:text-base text-slate-400 max-w-lg md:max-w-xl mx-auto mb-5 sm:mb-6 leading-relaxed">
-            O <span className="text-white font-semibold">Atlas Club</span> cruza{' '}
+            A <span className="text-white font-semibold">Vega</span>, IA do{' '}
+            <span className="text-white font-semibold">Atlas Club</span>, cruza{' '}
             <span className="text-white font-semibold">
               notícias globais, livro de ofertas e 130+ fontes institucionais
             </span>{' '}
             <span className="text-slate-300">
               (como Bloomberg, Goldman Sachs, J.P. Morgan, BlackRock e grandes fundos)
             </span>{' '}
-            tudo em tempo real entregando o consenso final para{' '}
+            — entregando em <span className="text-white font-semibold">30 segundos</span> o consenso
+            final para{' '}
             <span className="text-white font-semibold">se posicionar antes do varejo.</span>
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 max-w-md sm:max-w-none mx-auto">
             <button
               onClick={handleCTA}
-              className="w-full sm:w-auto px-6 py-3 sm:px-7 sm:py-3.5 bg-yellow-400 text-zinc-950 rounded-xl font-bold text-sm sm:text-base hover:bg-yellow-300 transition-colors flex items-center justify-center gap-2 group shadow-xl shadow-yellow-500/20 cursor-pointer whitespace-nowrap"
+              className="w-full sm:w-auto px-6 py-3 sm:px-7 sm:py-3.5 bg-yellow-400 text-zinc-950 rounded-xl font-bold text-sm sm:text-base hover:bg-yellow-300 transition-colors flex items-center justify-center gap-2 group cursor-pointer whitespace-nowrap"
             >
               <span>Teste Grátis de 7 Dias</span>
               <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform shrink-0" />
