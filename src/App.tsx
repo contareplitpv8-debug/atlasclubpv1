@@ -379,18 +379,18 @@ export default function App() {
                     {[
                       {
                         num: '01',
-                        title: '130+ Fontes em Tempo Real',
-                        desc: 'Consolidação automática de bancos, fundos e fluxo on-chain.',
+                        title: 'A Vega em 30 Segundos',
+                        desc: '130+ fontes, notícias e livro de ofertas cruzados em tempo real.',
                       },
                       {
                         num: '02',
-                        title: 'Sinais Filtrados',
-                        desc: 'Entrada, alvo e stop validados por convergência de dados.',
+                        title: 'Demo Real + Filtro de Ruído',
+                        desc: 'Quando existe convergência real — e quando ficar de fora.',
                       },
                       {
                         num: '03',
-                        title: 'Concierge Dedicado',
-                        desc: 'Analista para ajustar risco e validar cada execução.',
+                        title: 'Concierge + 7 Dias Grátis',
+                        desc: 'Analista para travar seu risco. R$ 0 cobrado hoje via Hotmart.',
                       },
                     ].map((step) => (
                       <div
