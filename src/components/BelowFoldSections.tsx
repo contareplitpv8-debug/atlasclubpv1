@@ -13,7 +13,6 @@ import {
   Layers,
   ArrowUpRight,
   Search,
-  Lock,
   CreditCard,
   Star,
   Users,
@@ -158,15 +157,15 @@ function BrokerCard({ broker }: { broker: BrokerItem }) {
 const faqItems = [
   {
     q: 'Como funciona o teste grátis de 7 dias?',
-    a: 'Você libera seu acesso completo imediatamente via Hotmart sem pagar nada hoje. São 7 dias inteiros para explorar o dashboard, testar o Rastreador de Oportunidades, conversar com o Concierge e participar da Comunidade Privada no WhatsApp. Se decidir não continuar, basta cancelar antes do 8º dia e nada será cobrado.',
+    a: 'Você informa seu nome e WhatsApp e recebe 7 dias inteiros de acesso gratuito, sem precisar cadastrar cartão. O acesso chega direto no seu WhatsApp para explorar o dashboard, a Luna, o Rastreador de Oportunidades, conversar com o Concierge e participar da Comunidade Privada. Só decide se quer continuar após o período de teste.',
   },
   {
     q: 'Qual a diferença entre o Atlas Club e os relatórios gratuitos das corretoras?',
-    a: 'Os relatórios individuais ficam espalhados nos sites de dezenas de instituições — e o Atlas Club monitora exatamente essas fontes. A diferença é o que acontece depois da coleta: a Vega lê relatórios de mais de 130 fontes institucionais simultaneamente, cruza com notícias globais e livro de ofertas, calcula o grau de consenso e organiza tudo por ativo. O que levaria horas de leitura manual aparece em 30 segundos.',
+    a: 'Os relatórios individuais ficam espalhados nos sites de dezenas de instituições — e o Atlas Club monitora exatamente essas fontes. A diferença é o que acontece depois da coleta: a Luna lê relatórios de mais de 130 fontes institucionais simultaneamente, cruza com notícias globais e livro de ofertas, calcula o grau de consenso e organiza tudo por ativo. O que levaria horas de leitura manual aparece em 30 segundos.',
   },
   {
     q: 'O Atlas Club é diferente de uma casa de análise tradicional?',
-    a: 'Sim — e essa diferença é estrutural. Casas de análise tradicionais entregam a opinião isolada de um único analista, deixando você refém de um único viés. A Vega monitora onde mais de 130 bancos, gestoras e corretoras convergem e divergem ao vivo, cruzando com livro de ofertas e notícias globais para você enxergar o panorama completo e decidir com muito mais contexto.',
+    a: 'Sim — e essa diferença é estrutural. Casas de análise tradicionais entregam a opinião isolada de um único analista, deixando você refém de um único viés. A Luna monitora onde mais de 130 bancos, gestoras e corretoras convergem e divergem ao vivo, cruzando com livro de ofertas e notícias globais para você enxergar o panorama completo e decidir com muito mais contexto.',
   },
   {
     q: 'O Atlas Club funciona para quem está começando ou não tem tempo de olhar gráficos?',
@@ -174,7 +173,7 @@ const faqItems = [
   },
   {
     q: 'Qual é o valor após o período de teste?',
-    a: 'Somente após os 7 dias gratuitos é feita a cobrança anual de R$ 497/ano (com desconto sobre o valor padrão de R$ 997), podendo ser parcelada em até 12x no cartão ou paga à vista no Pix.',
+    a: 'Somente se você decidir continuar após os 7 dias gratuitos o plano anual sai por R$ 497/ano (com desconto sobre o valor padrão de R$ 997), podendo ser parcelado em até 12x no cartão ou pago à vista no Pix. Nada é cobrado automaticamente.',
   },
   {
     q: 'Quais mercados e corretoras posso utilizar?',
@@ -186,7 +185,7 @@ const faqItems = [
   },
   {
     q: 'Posso cancelar fácil se não gostar?',
-    a: 'Sim. Você pode cancelar a qualquer momento com poucos cliques diretamente pela Hotmart ou pelo nosso suporte dentro dos 7 dias de teste, sem multas e sem burocracia.',
+    a: 'Sim — e você nem precisa cancelar nada se não quiser continuar, porque não pedimos cartão para liberar os 7 dias grátis. Acabou o período de teste e decidiu não assinar? É só não renovar, sem multas e sem burocracia.',
   },
 ];
 
@@ -241,7 +240,7 @@ const floatingAssets = [
   },
 ];
 
-const vegaSamples = [
+const lunaSamples = [
   {
     ticker: 'BTC/USD',
     market: 'Criptoativo',
@@ -279,7 +278,7 @@ const vegaSamples = [
     sell: 20,
     sources: '131 fontes cruzadas',
     summary:
-      'Divergência entre sinalizações de política monetária dos EUA e Zona do Euro. A Vega sinaliza aguardar confirmação de volume antes de assumir exposição direcional.',
+      'Divergência entre sinalizações de política monetária dos EUA e Zona do Euro. A Luna sinaliza aguardar confirmação de volume antes de assumir exposição direcional.',
     entry: 'Aguardar rompimento',
     target: 'Topo da faixa semanal',
     stop: 'Falso rompimento inferior',
@@ -292,8 +291,8 @@ export default function BelowFoldSections({
   onOpenCheckout: () => void;
 }) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [vegaIdx, setVegaIdx] = useState(0);
-  const activeVega = vegaSamples[vegaIdx];
+  const [lunaIdx, setLunaIdx] = useState(0);
+  const activeLuna = lunaSamples[lunaIdx];
 
   return (
     <>
@@ -385,7 +384,7 @@ export default function BelowFoldSections({
               {
                 step: '03',
                 title: 'Filtragem',
-                desc: 'A Vega remove a volatilidade e as armadilhas de liquidez (fake-outs) do varejo.',
+                desc: 'A Luna remove a volatilidade e as armadilhas de liquidez (fake-outs) do varejo.',
                 icon: Zap,
               },
               {
@@ -415,9 +414,9 @@ export default function BelowFoldSections({
         </div>
       </section>
 
-      {/* Meet Vega — Proprietary AI Section */}
+      {/* Meet Luna — Proprietary AI Section */}
       <section
-        id="vega"
+        id="luna"
         className="cv-auto relative z-10 py-14 sm:py-20 lg:py-24 bg-[#0D0D10]/75 border-y border-slate-900"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -428,10 +427,10 @@ export default function BelowFoldSections({
                 <span>Inteligência Artificial Proprietária</span>
               </div>
               <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-bold text-white mb-4 leading-tight">
-                Conheça a <span className="text-yellow-400">Vega</span>
+                Conheça a <span className="text-yellow-400">Luna</span>
               </h2>
               <p className="text-slate-400 text-sm sm:text-base lg:text-lg mb-6 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                A <strong className="text-white">Vega</strong> é a IA do Atlas Club treinada para
+                A <strong className="text-white">Luna</strong> é a IA do Atlas Club treinada para
                 fazer o trabalho pesado que nenhum humano consegue: ler relatórios de mais de 130
                 bancos, gestoras e corretoras, cruzar com livro de ofertas e notícias globais e
                 organizar tudo em uma leitura objetiva em <strong className="text-white">30 segundos</strong>.
@@ -459,7 +458,7 @@ export default function BelowFoldSections({
                       <Cpu className="w-4 h-4" />
                     </div>
                     <div className="text-left">
-                      <div className="text-sm font-bold text-white leading-none">Vega · Leitura Consolidada</div>
+                      <div className="text-sm font-bold text-white leading-none">Luna · Leitura Consolidada</div>
                       <div className="text-[11px] text-slate-500 mt-1">
                         Exemplo ilustrativo de análise por ativo
                       </div>
@@ -467,13 +466,13 @@ export default function BelowFoldSections({
                   </div>
 
                   <div className="flex items-center gap-1.5 bg-[#0A0A0B] p-1 rounded-xl border border-slate-800">
-                    {vegaSamples.map((sample, idx) => (
+                    {lunaSamples.map((sample, idx) => (
                       <button
                         key={sample.ticker}
                         type="button"
-                        onClick={() => setVegaIdx(idx)}
+                        onClick={() => setLunaIdx(idx)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                          vegaIdx === idx
+                          lunaIdx === idx
                             ? 'bg-yellow-400 text-zinc-950'
                             : 'text-slate-400 hover:text-white'
                         }`}
@@ -488,14 +487,14 @@ export default function BelowFoldSections({
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div>
                       <span className="text-lg sm:text-xl font-bold text-white">
-                        {activeVega.ticker}
+                        {activeLuna.ticker}
                       </span>
                       <span className="text-xs text-slate-500 ml-2">
-                        {activeVega.market} · {activeVega.sources}
+                        {activeLuna.market} · {activeLuna.sources}
                       </span>
                     </div>
                     <span className="text-xs sm:text-sm font-bold text-yellow-400">
-                      {activeVega.bias}
+                      {activeLuna.bias}
                     </span>
                   </div>
 
@@ -504,40 +503,40 @@ export default function BelowFoldSections({
                     <div className="h-2.5 w-full rounded-full bg-slate-800 overflow-hidden flex">
                       <div
                         className="h-full bg-emerald-500 transition-all duration-300"
-                        style={{ width: `${activeVega.buy}%` }}
+                        style={{ width: `${activeLuna.buy}%` }}
                       />
                       <div
                         className="h-full bg-yellow-400 transition-all duration-300"
-                        style={{ width: `${activeVega.hold}%` }}
+                        style={{ width: `${activeLuna.hold}%` }}
                       />
                       <div
                         className="h-full bg-red-500/80 transition-all duration-300"
-                        style={{ width: `${activeVega.sell}%` }}
+                        style={{ width: `${activeLuna.sell}%` }}
                       />
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-400 tabular-nums">
-                      <span>Compra: <strong className="text-emerald-400">{activeVega.buy}%</strong></span>
-                      <span>Manter: <strong className="text-yellow-400">{activeVega.hold}%</strong></span>
-                      <span>Venda: <strong className="text-red-400">{activeVega.sell}%</strong></span>
+                      <span>Compra: <strong className="text-emerald-400">{activeLuna.buy}%</strong></span>
+                      <span>Manter: <strong className="text-yellow-400">{activeLuna.hold}%</strong></span>
+                      <span>Venda: <strong className="text-red-400">{activeLuna.sell}%</strong></span>
                     </div>
                   </div>
 
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed bg-[#16161A] border border-slate-800/80 rounded-xl p-4">
-                    {activeVega.summary}
+                    {activeLuna.summary}
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                     <div className="p-3 rounded-xl bg-[#0B0B0D] border border-slate-800">
                       <span className="block text-slate-500 mb-0.5">Entrada</span>
-                      <span className="font-semibold text-white">{activeVega.entry}</span>
+                      <span className="font-semibold text-white">{activeLuna.entry}</span>
                     </div>
                     <div className="p-3 rounded-xl bg-[#0B0B0D] border border-slate-800">
                       <span className="block text-slate-500 mb-0.5">Alvo</span>
-                      <span className="font-semibold text-white">{activeVega.target}</span>
+                      <span className="font-semibold text-white">{activeLuna.target}</span>
                     </div>
                     <div className="p-3 rounded-xl bg-[#0B0B0D] border border-slate-800">
                       <span className="block text-slate-500 mb-0.5">Stop Técnico</span>
-                      <span className="font-semibold text-white">{activeVega.stop}</span>
+                      <span className="font-semibold text-white">{activeLuna.stop}</span>
                     </div>
                   </div>
                 </div>
@@ -979,13 +978,13 @@ export default function BelowFoldSections({
                   em até 12x no cartão ou à vista no Pix
                 </p>
                 <p className="text-yellow-400 font-semibold text-[11px] sm:text-xs uppercase tracking-wider">
-                  Cobrado anualmente somente após o teste grátis de 7 dias
+                  Sem cartão para testar · Acesso liberado direto no WhatsApp
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 text-left mb-6 max-w-md mx-auto">
                 {[
-                  'IA Vega — Consenso em 30s',
+                  'IA Luna — Consenso em 30s',
                   'Notícias + Livro de Ofertas ao vivo',
                   '130+ Fontes Consolidadas',
                   'Rastreador de Oportunidades',
@@ -1013,25 +1012,14 @@ export default function BelowFoldSections({
                 onClick={onOpenCheckout}
                 className="w-full py-3 sm:py-3.5 px-4 bg-yellow-400 text-zinc-950 rounded-xl font-bold text-sm sm:text-base hover:bg-yellow-300 transition-colors shadow-xl shadow-yellow-500/30 flex items-center justify-center gap-2 group cursor-pointer"
               >
-                <span>Começar Meu Teste Grátis de 7 Dias</span>
+                <span>Liberar 7 Dias Grátis no WhatsApp</span>
                 <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform shrink-0" />
               </button>
 
               <div className="mt-4 text-slate-400 text-[11px] sm:text-xs flex flex-wrap items-center justify-center gap-2">
-                <span className="inline-flex items-center gap-1.5">
-                  <Lock className="w-3 h-3 text-slate-500 shrink-0" />
-                  <span>Checkout Seguro via</span>
-                </span>
-                <img
-                  src="/assets/hotmart-logo.svg"
-                  alt="Hotmart"
-                  width={84}
-                  height={20}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-4 sm:h-5 w-auto inline-block"
-                />
-                <span className="text-slate-500">· Sem cobranças até o 8º dia.</span>
+                <MessageSquare className="w-3.5 h-3.5 text-yellow-400 shrink-0" />
+                <span>Acesso enviado no WhatsApp</span>
+                <span className="text-slate-500">· Sem cartão e sem cobrança automática.</span>
               </div>
             </div>
           </div>

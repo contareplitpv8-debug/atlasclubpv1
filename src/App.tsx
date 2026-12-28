@@ -379,7 +379,7 @@ export default function App() {
                     {[
                       {
                         num: '01',
-                        title: 'A Vega em 30 Segundos',
+                        title: 'A Luna em 30 Segundos',
                         desc: '130+ fontes, notícias e livro de ofertas cruzados em tempo real.',
                       },
                       {
@@ -390,7 +390,7 @@ export default function App() {
                       {
                         num: '03',
                         title: 'Concierge + 7 Dias Grátis',
-                        desc: 'Analista para travar seu risco. R$ 0 cobrado hoje via Hotmart.',
+                        desc: 'Analista para travar seu risco. Sem cartão — liberado no WhatsApp.',
                       },
                     ].map((step) => (
                       <div
@@ -422,7 +422,7 @@ export default function App() {
           </div>
 
           <p className="text-xs sm:text-sm md:text-[15px] lg:text-base text-slate-400 max-w-lg md:max-w-xl mx-auto mb-5 sm:mb-6 leading-relaxed">
-            A <span className="text-white font-semibold">Vega</span>, IA do{' '}
+            A <span className="text-white font-semibold">Luna</span>, IA do{' '}
             <span className="text-white font-semibold">Atlas Club</span>, cruza{' '}
             <span className="text-white font-semibold">
               notícias globais, livro de ofertas e 130+ fontes institucionais

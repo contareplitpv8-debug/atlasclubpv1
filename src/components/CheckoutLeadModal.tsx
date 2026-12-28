@@ -1,5 +1,5 @@
 import { useState, useEffect, type FormEvent } from 'react';
-import { X, User, Phone, ArrowRight, Lock, CheckCircle2 } from 'lucide-react';
+import { X, User, Phone, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { AtlasLogo } from './AtlasLogo';
 import {
   formatPhoneBR,
@@ -99,11 +99,11 @@ export default function CheckoutLeadModal({ open, onClose }: CheckoutLeadModalPr
                 id="checkout-modal-title"
                 className="text-xl sm:text-2xl font-bold text-white leading-snug mb-2"
               >
-                Informe seus dados para ir ao checkout
+                Receba seu acesso grátis no WhatsApp
               </h3>
               <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">
-                Preencha seu nome e WhatsApp abaixo para liberar seu acesso ao Atlas Club com 7 dias
-                grátis.
+                Preencha seu nome e WhatsApp para liberar 7 dias grátis do Atlas Club — sem cartão e
+                sem cobrança automática.
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-4" noValidate>
@@ -163,14 +163,14 @@ export default function CheckoutLeadModal({ open, onClose }: CheckoutLeadModalPr
                   type="submit"
                   className="w-full mt-2 py-3.5 px-5 bg-yellow-400 text-zinc-950 rounded-xl font-bold text-sm sm:text-base hover:bg-yellow-300 transition-colors shadow-lg shadow-yellow-500/25 flex items-center justify-center gap-2 group cursor-pointer"
                 >
-                  <span>Ir para o Checkout</span>
+                  <span>Receber Acesso no WhatsApp</span>
                   <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
               </form>
 
               <div className="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-center gap-2 text-[11px] sm:text-xs text-slate-400">
-                <Lock className="w-3.5 h-3.5 text-yellow-400 shrink-0" />
-                <span>Checkout seguro Hotmart · Sem cobranças até o 8º dia</span>
+                <ShieldCheck className="w-3.5 h-3.5 text-yellow-400 shrink-0" />
+                <span>Sem cartão · Sem compromisso · Liberação pelo WhatsApp</span>
               </div>
             </>
           ) : (
@@ -182,11 +182,12 @@ export default function CheckoutLeadModal({ open, onClose }: CheckoutLeadModalPr
                 id="checkout-modal-title"
                 className="text-xl font-bold text-white mb-2"
               >
-                Dados confirmados!
+                Acesso solicitado!
               </h3>
               <p className="text-slate-400 text-sm mb-5 leading-relaxed">
                 Olá, <strong className="text-white">{submittedLead.name}</strong> ({submittedLead.phone}
-                ). Seus dados foram registrados para liberar seu teste grátis de 7 dias.
+                ). Em instantes enviaremos seu acesso aos 7 dias grátis direto no seu WhatsApp — sem
+                cartão e sem cobrança automática.
               </p>
               <button
                 type="button"

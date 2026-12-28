@@ -85,8 +85,8 @@ export default function LeadsRecoveryModal({ open, onClose }: LeadsRecoveryModal
                 Nenhum lead capturado neste navegador ainda.
               </p>
               <p className="text-slate-500 text-xs mt-1">
-                Assim que alguém preencher nome e telefone no card de checkout, o contato aparecerá
-                aqui.
+                Assim que alguém preencher nome e WhatsApp para receber os 7 dias grátis, o contato
+                aparecerá aqui.
               </p>
             </div>
           ) : (
