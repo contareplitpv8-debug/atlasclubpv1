@@ -947,24 +947,17 @@ export default function BelowFoldSections({
 
               {/* Platform Dashboard Mockup */}
               <div className="mb-5 sm:mb-6">
-                <div className="relative w-full max-w-xs sm:max-w-sm mx-auto rounded-xl overflow-hidden border border-yellow-400/30 bg-[#0D0D10] shadow-[0_12px_32px_rgba(250,204,21,0.14)]">
-                  <picture>
-                    <source
-                      srcSet="/assets/optimized/atlas-dashboard-sm.webp 600w, /assets/optimized/atlas-dashboard.webp 1152w"
-                      sizes="(max-width: 640px) 84vw, 384px"
-                      type="image/webp"
-                    />
-                    <img
-                      src="/src/assets/images/atlas_dashboard_mockup_1797602956747.jpg"
-                      alt="Plataforma Atlas Club — Rastreador de Oportunidades"
-                      width={1152}
-                      height={648}
-                      loading="lazy"
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-auto block object-cover"
-                    />
-                  </picture>
+                <div className="relative w-full max-w-sm sm:max-w-md mx-auto rounded-xl overflow-hidden border border-yellow-400/30 bg-[#0D0D10] shadow-[0_12px_32px_rgba(250,204,21,0.14)]">
+                  <img
+                    src="/assets/aistudio/image_04d8c2aa.png"
+                    alt="Plataforma Atlas Club — Rastreador de Oportunidades"
+                    width={1902}
+                    height={884}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-auto block object-cover"
+                  />
                 </div>
               </div>
 
